@@ -77,3 +77,49 @@ npm run lint
 # Run JWT & Web Crypto unit tests
 npx tsx --test src/utils/jwt.test.ts
 ```
+
+---
+
+## Pushing to GitHub
+
+1. Create a new empty repository on GitHub (leave **Add a README** and **.gitignore** unchecked).
+2. Run from your project directory:
+
+```bash
+git init -b main
+git add .
+git commit -m "Initial commit: JWT Local debugger and key workbench"
+git remote add origin https://github.com/<your-username>/<your-repo>.git
+git push -u origin main
+```
+
+---
+
+## Troubleshooting
+
+### Vite 8 warning about `__dirname` during `npm run build`
+
+If you see:
+
+```text
+Your Vite config uses features that are unsupported by `configLoader: 'native'`
+  - `__dirname` (vite.config.ts). Use `import.meta.dirname` instead
+```
+
+- **Fix**: Replace `__dirname` with `import.meta.dirname` in `vite.config.ts` (requires Node.js v20.11+). This is already fixed in the latest `vite.config.ts`. If you see it on an older copy, either update `vite.config.ts` or suppress the warning with `VITE_CONFIG_NATIVE_IGNORE_WARNING=true npm run build`. Note that this warning does not prevent `dist/` from building successfully.
+
+### Signature verification or key generation fails when opening `dist/index.html` directly
+
+- **Cause**: Opening `dist/index.html` via `file://` disables ES modules and the browser Web Crypto API (`crypto.subtle`).
+- **Fix**: Always serve the app over `http://127.0.0.1` or `http://localhost`:
+  - Production preview: `npx vite preview --host 127.0.0.1 --port 4173` → open **http://127.0.0.1:4173**
+  - Development mode: `npm run dev` → open **http://localhost:3000**
+
+### Port `4173` or `3000` is already in use
+
+- **Fix**: Specify a different port when starting the server:
+  ```bash
+  npx vite preview --host 127.0.0.1 --port 8080
+  ```
+  Then open **http://127.0.0.1:8080**.
+
