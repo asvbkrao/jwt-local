@@ -1,0 +1,6 @@
+{
+  "name": "JWT Local",
+  "description": "Privacy-first local JSON Web Token debugger, encoder, verifier, and JWKS key workbench running entirely in your browser.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
